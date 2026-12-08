@@ -1,606 +1,230 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rafly Daffaldi — Portfolio</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #0f1117;
-      --surface: #1a1d27;
-      --border: #2a2d3a;
-      --accent: #4f8ef7;
-      --accent2: #7c5cbf;
-      --text: #e2e8f0;
-      --muted: #8892a4;
-      --radius: 10px;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* NAV */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(15, 17, 23, 0.85);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 2rem;
-      height: 56px;
-    }
-    nav .logo { font-weight: 700; font-size: 1rem; letter-spacing: 0.03em; }
-    nav ul { list-style: none; display: flex; gap: 1.8rem; }
-    nav ul a { color: var(--muted); font-size: 0.88rem; font-weight: 500; transition: color 0.2s; }
-    nav ul a:hover { color: var(--text); text-decoration: none; }
-
-    /* SECTIONS */
-    section { padding: 80px 0; }
-    .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
-
-    .section-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-    }
-    h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 2.5rem; }
-
-    /* HERO */
-    #hero {
-      min-height: calc(100vh - 56px);
-      display: flex;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-inner { max-width: 600px; }
-    .hero-tag {
-      display: inline-block;
-      background: rgba(79,142,247,0.1);
-      color: var(--accent);
-      border: 1px solid rgba(79,142,247,0.25);
-      border-radius: 20px;
-      padding: 4px 14px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      margin-bottom: 1.2rem;
-    }
-    .hero-inner h1 {
-      font-size: clamp(2.2rem, 5vw, 3.2rem);
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 1rem;
-    }
-    .hero-inner h1 span { color: var(--accent); }
-    .hero-inner p {
-      color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 520px;
-      margin-bottom: 2rem;
-    }
-    .hero-links { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 22px;
-      border-radius: var(--radius);
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: opacity 0.2s, transform 0.15s;
-      cursor: pointer;
-    }
-    .btn:hover { opacity: 0.85; transform: translateY(-1px); text-decoration: none; }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-ghost { border: 1px solid var(--border); color: var(--text); }
-
-    /* ABOUT */
-    #about { border-bottom: 1px solid var(--border); }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-    .about-grid p { color: var(--muted); }
-    .contact-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
-    .contact-list li { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); font-size: 0.9rem; }
-    .contact-list li span.icon { font-size: 1rem; width: 20px; text-align: center; }
-
-    /* EXPERIENCE */
-    #experience { border-bottom: 1px solid var(--border); }
-    .timeline { display: flex; flex-direction: column; gap: 1.5rem; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.4rem 1.6rem;
-      transition: border-color 0.2s;
-    }
-    .card:hover { border-color: var(--accent); }
-    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.3rem; }
-    .card-header h3 { font-size: 1rem; font-weight: 700; }
-    .card-meta { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
-    .card-company { font-size: 0.88rem; color: var(--accent); font-weight: 600; margin-bottom: 0.8rem; }
-    .card-product { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.8rem; }
-    .card-product a { color: var(--accent); }
-    .card ul { padding-left: 1.1rem; color: var(--muted); font-size: 0.9rem; display: flex; flex-direction: column; gap: 0.3rem; }
-
-    /* PROJECTS */
-    #projects { border-bottom: 1px solid var(--border); }
-    .projects-grid { display: flex; flex-direction: column; gap: 1.2rem; }
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.4rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      transition: border-color 0.2s;
-    }
-    .project-card:hover { border-color: var(--accent); }
-    .project-card .proj-icon { font-size: 1.6rem; }
-    .project-card h3 { font-size: 0.95rem; font-weight: 700; }
-    .project-card .proj-date { font-size: 0.75rem; color: var(--muted); }
-    .project-card p { font-size: 0.87rem; color: var(--muted); flex: 1; }
-
-
-    /* Wrapper for all media types */
-    .media {
-      margin-top: 1rem;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    /* IMAGE — paste <img> inside .media */
-    .media img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
-      max-height: 320px;
-    }
-
-    /* VIDEO FILE — paste <video> inside .media */
-    .media video {
-      width: 100%;
-      height: auto;
-      display: block;
-      max-height: 320px;
-      background: #000;
-    }
-
-    /* YOUTUBE / IFRAME EMBED — paste <iframe> inside .media */
-    /* Keeps 16:9 ratio */
-    .media-video {
-      margin-top: 1rem;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      position: relative;
-      padding-bottom: 56.25%; /* 16:9 */
-      height: 0;
-    }
-    .media-video iframe {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      border: none;
-    }
-
-    /* Optional caption under media */
-    .media-caption {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 0.4rem;
-      text-align: center;
-    }
-
-    /* MEDIA SLIDER */
-    .slider { margin-top: 1rem; }
-    .slide { display: none; }
-    .slide.active { display: block; }
-    .slide .media,
-    .slide .media-video { margin-top: 0; }
-    .slider-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 0.6rem;
-      padding: 0 0.2rem;
-    }
-    .slider-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 6px;
-      width: 28px;
-      height: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 1.1rem;
-      line-height: 1;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .slider-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .slider-dots { display: flex; gap: 6px; align-items: center; }
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--border);
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .dot.active { background: var(--accent); }
-
-    /* SKILLS */
-    #skills { border-bottom: 1px solid var(--border); }
-    .skills-group { margin-bottom: 2rem; }
-    .skills-group h3 { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.8rem; }
-    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .tag {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 5px 12px;
-      font-size: 0.82rem;
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    /* FOOTER */
-    footer {
-      text-align: center;
-      padding: 2.5rem 1rem;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 600px) {
-      .about-grid { grid-template-columns: 1fr; }
-      nav ul { gap: 1rem; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rafly Daffaldi · Robotics Software Engineer</title>
+  <meta name="description" content="Rafly Daffaldi — robotics software engineer working on LiDAR perception, SLAM, ROS/ROS 2 and embedded systems.">
+  <meta property="og:title" content="Rafly Daffaldi · Robotics Software Engineer">
+  <meta property="og:description" content="LiDAR perception, SLAM, ROS/ROS 2 and embedded systems.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <div class="logo">Rafly Daffaldi</div>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-    </ul>
+<header class="site-header wrap">
+  <a href="#top" class="logo">rafly.daffaldi<span>_</span></a>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="#work">01 Work</a>
+    <a href="#experience">02 Experience</a>
+    <a href="#stack">03 Stack</a>
+    <a href="#contact">04 Contact</a>
   </nav>
+</header>
 
-  <!-- HERO -->
-  <section id="hero">
-    <div class="container">
-      <div class="hero-inner">
-        <div class="hero-tag">Open to Opportunities</div>
-        <h1>Hi, I'm <span>Rafly</span>.<br>I build robots.</h1>
-        <p>Robotics & Embedded Systems Engineer focused on LiDAR perception, ROS/ROS2, and bridging hardware with intelligent control systems.</p>
-        <div class="hero-links">
-          <a href="mailto:rafly.daffaldi@gmail.com" class="btn btn-primary">Get in Touch</a>
-          <a href="resume_rafly_daffaldi.pdf" download class="btn btn-ghost">Download Resume</a>
-          <a href="https://github.com/idabble31" target="_blank" class="btn btn-ghost">GitHub</a>
-          <a href="https://www.linkedin.com/in/rdaffaldi" target="_blank" class="btn btn-ghost">LinkedIn</a>
-        </div>
+<main>
+
+<!-- ===== Hero ===== -->
+<section id="top" class="hero wrap">
+  <div class="hero-text">
+    <div class="status"><span class="status-dot"></span>STATUS: ARMED · South Jakarta, ID · UTC+7</div>
+    <h1>I build robots that see, map and move on their own.</h1>
+    <p class="hero-lead">Robotics software engineer focused on LiDAR perception, SLAM and the embedded systems underneath. I've shipped a truck-scanning system to 13 provinces, built drone mapping payloads, and designed rehab-robot hardware from the PCB up.</p>
+    <div class="actions">
+      <a href="#work" class="btn btn-solid">See the work →</a>
+      <a href="resume_rafly_daffaldi.pdf" class="btn" target="_blank" rel="noopener">Résumé (PDF)</a>
+      <a href="https://github.com/idabble31" class="btn" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <figure class="panel">
+    <div class="panel-bar"><span>SCAN / load_scanner</span><span>PERCEPTION</span></div>
+    <svg viewBox="0 0 400 300" role="img" aria-label="LiDAR beams fanning down from a sensor onto a dotted outline of a dump truck">
+      <g class="scan-beams" stroke="#16181D" stroke-width="1">
+        <path d="M200 28 L40 230"/><path d="M200 28 L100 230"/><path d="M200 28 L160 230"/>
+        <path d="M200 28 L220 230"/><path d="M200 28 L280 230"/><path d="M200 28 L340 230"/>
+      </g>
+      <rect x="186" y="16" width="28" height="16" fill="#16181D"/>
+      <g class="scan-points">
+        <path d="M60 230 L60 160 L105 160 L120 185 L120 230"/>
+        <path d="M130 230 L130 130 L350 130 L350 230"/>
+        <path d="M140 130 Q240 95 340 130"/>
+      </g>
+      <g fill="#16181D"><circle cx="90" cy="238" r="12"/><circle cx="180" cy="238" r="12"/><circle cx="300" cy="238" r="12"/></g>
+      <path d="M20 252 L380 252" stroke="#16181D" stroke-width="1.5"/>
+    </svg>
+    <figcaption class="panel-readout">
+      <div><span>SENSOR</span><b>LiDAR</b></div>
+      <div><span>OUTPUT</span><b>Volume</b></div>
+      <div><span>CLASS</span><b>Auto</b></div>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ===== Stats ===== -->
+<section class="stats" aria-label="Highlights">
+  <div class="wrap stats-grid">
+    <div class="stat"><b>13</b><span>provinces running my LiDAR scanner</span></div>
+    <div class="stat"><b>+10%</b><span>truck dimension accuracy</span></div>
+    <div class="stat"><b>~15%</b><span>more point clouds merged</span></div>
+    <div class="stat"><b>2</b><span>countries I have worked in</span></div>
+  </div>
+</section>
+
+<!-- ===== Work ===== -->
+<section id="work" class="section wrap">
+  <div class="section-head">
+    <h2>01 — Selected work</h2>
+    <p class="section-note">problem → my role → result</p>
+  </div>
+
+  <article class="featured">
+    <div class="featured-media" aria-hidden="true">
+      <div class="panel">
+        <div class="panel-bar"><span>point cloud → volume</span><span>CPD</span></div>
+        <svg viewBox="0 0 400 220">
+          <g class="scan-points" style="stroke-dasharray: 0.1 7">
+            <path d="M40 180 L40 120 L80 120 L92 140 L92 180"/>
+            <path d="M100 180 L100 90 L360 90 L360 180"/>
+            <path d="M110 90 Q230 55 350 90"/>
+          </g>
+          <g stroke="#16181D" stroke-width="1" stroke-dasharray="4 4" fill="none">
+            <path d="M100 200 L360 200"/><path d="M380 90 L380 180"/>
+          </g>
+          <text x="230" y="214" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle" fill="#4A4F5A">length</text>
+          <text x="388" y="138" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A4F5A" transform="rotate(90 388 138)">height</text>
+        </svg>
       </div>
     </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="container">
-      <div class="section-label">About</div>
-      <h2>Who I Am</h2>
-      <div class="about-grid">
-        <p>I'm a robotics software engineer currently working on LiDAR-based volumetric measurement systems at Widya Robotics, while also taking on freelance ROS development projects. My background spans embedded systems, firmware, PCB design, and full robot software stacks — from hardware drivers all the way up to high-level autonomy.<br><br>I graduated from Telkom University with a B.Eng in 2024 and have worked across Indonesia and Malaysia in robotics, biomechanics R&D, and motion capture.</p>
-        <ul class="contact-list">
-          <li><span class="icon">📍</span> Yogyakarta, Indonesia</li>
-          <li><span class="icon">✉️</span> <a href="mailto:rafly.daffaldi@gmail.com">rafly.daffaldi@gmail.com</a></li>
-          <li><span class="icon">📞</span> +6281703056653</li>
-          <li><span class="icon">🔗</span> <a href="https://www.linkedin.com/in/rdaffaldi" target="_blank">linkedin.com/in/rdaffaldi</a></li>
-          <li><span class="icon">🐙</span> <a href="https://github.com/idabble31" target="_blank">github.com/idabble31</a></li>
-        </ul>
-      </div>
+    <div class="featured-body">
+      <div class="eyebrow hot">FEATURED · 2025–26 · WIDYA ROBOTICS</div>
+      <h3>Widya Load Scanner</h3>
+      <p>A LiDAR system that scans each truck and works out how much it is carrying, now running in 13 provinces. I worked on the perception pipeline, from raw point clouds to dimensions, truck type and load volume.</p>
+      <ul>
+        <li>Raised truck dimension accuracy by 10%</li>
+        <li>Built an automatic truck classification algorithm</li>
+        <li>CPD-based alignment: ~15% more point cloud merges succeed</li>
+      </ul>
+      <div class="tags"><span>LiDAR</span><span>PCL</span><span>CPD registration</span><span>ROS</span><span>C++</span></div>
+      <a href="https://widya.ai/load-scanner/" class="text-link" target="_blank" rel="noopener">See the product →</a>
     </div>
-  </section>
+  </article>
 
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="container">
-      <div class="section-label">Experience</div>
-      <h2>Where I've Worked</h2>
-      <div class="timeline">
-
-        <div class="card">
-          <div class="card-header">
-            <h3>Robotics Software Engineer</h3>
-            <span class="card-meta">Jan 2025 – Present</span>
-          </div>
-          <div class="card-company">Widya Robotics — Sleman, D.I. Yogyakarta</div>
-          <p class="card-product"><strong>Product:</strong> <a href="https://widya.ai/load-scanner/" target="_blank">Widya Load Scanner</a> — LiDAR-based truck volume measurement system deployed across 13 provinces in Indonesia for mining, construction, and logistics.</p>
-          <ul>
-            <li>Maintained and enhanced ROS-based software for the Widya Loadscanner across multiple sites.</li>
-            <li>Developed an improved truck dimension calculation system, increasing accuracy by 10%.</li>
-            <li>Built an automated truck classification algorithm to minimize human error in volume calculations.</li>
-            <li>Created a CPD-based point cloud alignment system, boosting merge success rates by ~15%.</li>
-          </ul>
-        </div>
-
-      <div class="card">
-          <div class="card-header">
-            <h3>Freelance ROS Developer</h3>
-            <span class="card-meta">Jul 2025 – Present</span>
-          </div>
-          <div class="card-company">Upwork — Remote</div>
-          <ul>
-            <li>Implementing a drone-based LiDAR mapping product — building a full SLAM pipeline using FAST-LIVO2 on Jetson Orin NX, covering multi-sensor calibration (Kalibr, FAST-Calib), containerized deployment via a multi-container Docker architecture (ROS 2 Humble / ROS 1 Noetic), and a live monitoring dashboard via Foxglove WebSocket bridge. Architecture designed to support multiple platforms including UAVs, quadrupeds, and wearable sensor suites.</li>
-          </ul>
-
-          
-          <div class="slider">
-
-            
-            <div class="slider-track">
-              <!-- First Video -->
-              <div class="slide active">
-                <div class="media-video">
-                  <iframe src="https://drive.google.com/file/d/1i984ekIIjqUFBmbB2rqu07y5ALx6w-9X/preview" allow="autoplay" allowfullscreen></iframe>
-                </div>
-              </div>
-            
-              <!-- Second Video -->
-              <div class="slide">
-                <div class="media-video">
-                  <iframe src="https://drive.google.com/file/d/1l05v1kCO9M91izwmQCh3d6WpmbrJPqR2/preview" allow="autoplay" allowfullscreen></iframe>
-                </div>
-              </div>
-            
-              
-              <div class="slide">
-                <div class="media-video">
-                  <iframe src="https://drive.google.com/file/d/1JN1flkrm3GYN58Gd40mBt1TvP14pe_XZ/preview" allow="autoplay" allowfullscreen></iframe>
-                </div>
-              </div>
-            </div> 
-          
-            
-            <div class="slider-controls">
-              <button class="slider-btn slider-prev">&#8249;</button>
-              <div class="slider-dots">
-                <span class="dot active"></span>
-                <span class="dot"></span>
-                <span class="dot"></span> <!-- Added third dot -->
-              </div>
-              <button class="slider-btn slider-next">&#8250;</button>
-            </div>
-
-          </div> <!-- /slider -->
-        </div> <!-- /card -->
-
-        <div class="card">
-          <div class="card-header">
-            <h3>Research & Development Engineer</h3>
-            <span class="card-meta">Aug 2023 – Sep 2024</span>
-          </div>
-          <div class="card-company">PT. Summit Vision Nusantara — Surabaya, East Java</div>
-          <ul>
-            <li>Designed an adjustable frame for the 'PicoBot' orthosis prototype improving user adaptability.</li>
-            <li>Developed a custom PCB with Bluetooth + CAN Bus for the PicoBot rehabilitation robot, including firmware and control algorithms.</li>
-            <li>Designed and implemented a Motion Capture System for gait analysis research.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h3>Motion Engineer</h3>
-            <span class="card-meta">Sep 2023 – Dec 2023</span>
-          </div>
-          <div class="card-company">Summit Features Sdn Bhd — Selangor, Malaysia</div>
-          <ul>
-            <li>Implemented and maintained Vicon motion capture systems.</li>
-            <li>Developed a script for generating patient gait performance reports.</li>
-            <li>Designed motion capture systems for Dyson's 360 Vis Nav robot testing lab.</li>
-          </ul>
-        </div>
-
+  <div class="cards">
+    <article class="card">
+      <div class="media carousel">
+        <div class="slide"><iframe src="https://drive.google.com/file/d/1i984ekIIjqUFBmbB2rqu07y5ALx6w-9X/preview" title="Drone mapping demo 1" loading="lazy" allow="autoplay" allowfullscreen></iframe></div>
+        <div class="slide"><iframe src="https://drive.google.com/file/d/1l05v1kCO9M91izwmQCh3d6WpmbrJPqR2/preview" title="Drone mapping demo 2" loading="lazy" allow="autoplay" allowfullscreen></iframe></div>
+        <div class="slide"><iframe src="https://drive.google.com/file/d/1JN1flkrm3GYN58Gd40mBt1TvP14pe_XZ/preview" title="Drone mapping demo 3" loading="lazy" allow="autoplay" allowfullscreen></iframe></div>
       </div>
+      <div class="card-body">
+        <div class="eyebrow">FREELANCE · 2025–26</div>
+        <h3>Drone LiDAR-visual-inertial mapping</h3>
+        <p>FAST-LIVO2 on Jetson in four Docker containers, with a Kalibr + fast-calib calibration pipeline, PTP time sync and a Foxglove monitoring dashboard.</p>
+        <div class="stack">SLAM · Jetson · Docker · Foxglove</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="media carousel">
+        <div class="slide"><img src="picobot.png" alt="PicoBot rehabilitation robot" loading="lazy"></div>
+        <div class="slide"><iframe src="https://drive.google.com/file/d/17ch0AEyqNOU-EfXvQ1ooRk2GInqdb-qd/preview" title="PicoBot demo 1" loading="lazy" allow="autoplay" allowfullscreen></iframe></div>
+        <div class="slide"><iframe src="https://drive.google.com/file/d/1uZjzn5riqlwDEAbeDyx8DScR18Nk8tJY/preview" title="PicoBot demo 2" loading="lazy" allow="autoplay" allowfullscreen></iframe></div>
+      </div>
+      <div class="card-body">
+        <div class="eyebrow">SUMMIT VISION · 2023–24</div>
+        <h3>PicoBot rehabilitation robot</h3>
+        <p>Post-stroke lower-limb trainer: BLDC ankle drive, custom Bluetooth/CAN PCB and firmware, and a mobile app with three training modes.</p>
+        <div class="stack">Firmware · KiCad · CAN · BLE</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="media carousel">
+        <div class="slide"><iframe src="https://www.youtube.com/embed/Hw3pyWnk8Bc" title="Logistic robot fleet demo 1" loading="lazy" allowfullscreen></iframe></div>
+        <div class="slide"><iframe src="https://www.youtube.com/embed/cZUXHwWSGLc" title="Logistic robot fleet demo 2" loading="lazy" allowfullscreen></iframe></div>
+      </div>
+      <div class="card-body">
+        <div class="eyebrow">2023–24</div>
+        <h3>Logistic robot fleet</h3>
+        <p>AMR hardware platform with a full ROS navigation stack: mapping, localization, and A*, Dijkstra and RRT planners.</p>
+        <div class="stack">ROS · Nav stack · SLAM · Planning</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="media carousel">
+        <div class="slide"><iframe src="https://www.youtube.com/embed/g1iaPkFP0VY" title="Autonomous tractor demo" loading="lazy" allowfullscreen></iframe></div>
+      </div>
+      <div class="card-body">
+        <div class="eyebrow">2022–23</div>
+        <h3>Autonomous hand tractor</h3>
+        <p>Automating a two-wheeled hand tractor: real-time control, remote operation and fail-safes for field use.</p>
+        <div class="stack">Embedded · Control · Teleop</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== Experience ===== -->
+<section id="experience" class="section wrap">
+  <h2>02 — Experience</h2>
+  <div class="log">
+    <div class="log-row">
+      <div class="log-date hot">2025.07 — NOW</div>
+      <div class="log-main"><div class="log-role">Freelance ROS Engineer · Upwork</div><div class="log-note">// SLAM payloads, sensor calibration, Dockerized Jetson deploys</div></div>
     </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="container">
-      <div class="section-label">Projects</div>
-      <h2>Things I've Built</h2>
-      <div class="projects-grid">
-
-        <div class="project-card">
-          <div class="proj-icon">🦿</div>
-          <h3>PicoBot Rehabilitation Robot</h3>
-          <div class="proj-date">Aug 2023 – Sep 2024 · Embedded Systems Engineer</div>
-          <p>A rehabilitation robot designed to help post-stroke patients regain lower-limb mobility by guiding feet through controlled, natural walking movements. Uses a BLDC motor near the ankle for foot actuation. Patients connect via Bluetooth to a custom mobile app to select training modes (basic, walking, or advanced) tailored to their recovery stage.</p>
-          <div class="slider">
-            <div class="slider-track">
-              <div class="slide active">
-                <div class="media"><img src="picobot.png" alt="PicoBot Rehabilitation Robot" /></div>
-              </div>
-              <div class="slide">
-                <div class="media-video">
-                  <iframe src="https://drive.google.com/file/d/17ch0AEyqNOU-EfXvQ1ooRk2GInqdb-qd/preview" allow="autoplay" allowfullscreen></iframe>
-                </div>
-              </div>
-              <div class="slide">
-                <div class="media-video">
-                  <iframe src="https://drive.google.com/file/d/1uZjzn5riqlwDEAbeDyx8DScR18Nk8tJY/preview" allow="autoplay" allowfullscreen></iframe>
-                </div>
-              </div>
-            </div>
-            <div class="slider-controls">
-              <button class="slider-btn slider-prev">&#8249;</button>
-              <div class="slider-dots">
-                <span class="dot active"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-              </div>
-              <button class="slider-btn slider-next">&#8250;</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="proj-icon">🤖</div>
-          <h3>Logistic Robot Fleet</h3>
-          <div class="proj-date">Aug 2023 – Mar 2024</div>
-          <p>Autonomous robot system for logistics — designed the AMR hardware platform and implemented a full ROS navigation stack with mapping, localization, and path planning (A*, Dijkstra, RRT).</p>
-          <div class="slider">
-            <div class="slider-track">
-              <div class="slide active">
-                <div class="media-video"><iframe src="https://www.youtube.com/embed/Hw3pyWnk8Bc" allowfullscreen></iframe></div>
-              </div>
-              <div class="slide">
-                <div class="media-video"><iframe src="https://www.youtube.com/embed/cZUXHwWSGLc" allowfullscreen></iframe></div>
-              </div>
-            </div>
-            <div class="slider-controls">
-              <button class="slider-btn slider-prev">&#8249;</button>
-              <div class="slider-dots">
-                <span class="dot active"></span>
-                <span class="dot"></span>
-              </div>
-              <button class="slider-btn slider-next">&#8250;</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="proj-icon">🚜</div>
-          <h3>Autonomous Tractor</h3>
-          <div class="proj-date">May 2022 – Apr 2023</div>
-          <p>Autonomized a two-wheeled hand tractor for farming — embedded control hardware and firmware with real-time control loops, remote operation, and safety fail-safes.</p>
-          <div class="slider">
-            <div class="slider-track">
-              <div class="slide active">
-                <div class="media-video"><iframe src="https://www.youtube.com/embed/g1iaPkFP0VY" allowfullscreen></iframe></div>
-              </div>
-            </div>
-            <div class="slider-controls">
-              <button class="slider-btn slider-prev">&#8249;</button>
-              <div class="slider-dots"><span class="dot active"></span></div>
-              <button class="slider-btn slider-next">&#8250;</button>
-            </div>
-          </div>
-        </div>
-
-      </div>
+    <div class="log-row">
+      <div class="log-date">2025.01 — 2026.06</div>
+      <div class="log-main"><div class="log-role">ROS Software Engineer · Widya Robotics</div><div class="log-note">// LiDAR perception, point cloud registration, field deployment</div></div>
     </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="container">
-      <div class="section-label">Skills</div>
-      <h2>What I Work With</h2>
-
-      <div class="skills-group">
-        <h3>Robotics & Perception</h3>
-        <div class="tags">
-          <span class="tag">ROS / ROS2</span>
-          <span class="tag">PCL</span>
-          <span class="tag">SLAM</span>
-          <span class="tag">Sensor Fusion</span>
-          <span class="tag">Navigation Stack</span>
-          <span class="tag">OpenCV</span>
-          <span class="tag">LiDAR</span>
-        </div>
-      </div>
-
-      <div class="skills-group">
-        <h3>Embedded & Hardware</h3>
-        <div class="tags">
-          <span class="tag">Firmware</span>
-          <span class="tag">RTOS</span>
-          <span class="tag">Sensor & Actuator</span>
-          <span class="tag">DSP</span>
-          <span class="tag">PCB Design (KiCAD)</span>
-          <span class="tag">CAN Bus</span>
-          <span class="tag">Bluetooth</span>
-        </div>
-      </div>
-
-      <div class="skills-group">
-        <h3>Languages & Tools</h3>
-        <div class="tags">
-          <span class="tag">C / C++</span>
-          <span class="tag">Python</span>
-          <span class="tag">Linux</span>
-          <span class="tag">Docker</span>
-          <span class="tag">Git</span>
-          <span class="tag">CMake</span>
-        </div>
-      </div>
-
+    <div class="log-row">
+      <div class="log-date">2023.08 — 2024.09</div>
+      <div class="log-main"><div class="log-role">R&amp;D Engineer · Summit Vision Nusantara</div><div class="log-note">// rehab robotics, orthosis frame, Bluetooth/CAN PCB + firmware</div></div>
     </div>
-  </section>
+    <div class="log-row">
+      <div class="log-date">2023.09 — 2023.12</div>
+      <div class="log-main"><div class="log-role">Motion Engineer · Summit Features (Malaysia)</div><div class="log-note">// Vicon motion capture, gait reporting, mocap setups for a robot test lab</div></div>
+    </div>
+    <div class="log-row">
+      <div class="log-date">2024</div>
+      <div class="log-main"><div class="log-role">B.Eng · Telkom University</div></div>
+    </div>
+  </div>
+</section>
 
-  <!-- FOOTER -->
-  <footer>
-    <p>Built by Rafly Daffaldi · <a href="mailto:rafly.daffaldi@gmail.com">rafly.daffaldi@gmail.com</a></p>
-  </footer>
+<!-- ===== Stack ===== -->
+<section id="stack" class="section wrap">
+  <h2>03 — Stack</h2>
+  <div class="stack-grid">
+    <div class="stack-cell"><h3>NAVIGATION</h3><p>ROS nav stack · A* / Dijkstra / RRT · ArduPilot · MAVLink · MAVROS</p></div>
+    <div class="stack-cell"><h3>PERCEPTION</h3><p>SLAM (FAST-LIVO2) · PCL · sensor fusion · LiDAR/camera calibration · OpenCV</p></div>
+    <div class="stack-cell"><h3>PLATFORM</h3><p>ROS Noetic · ROS 2 Humble/Jazzy · Gazebo · Docker · Jetson · Foxglove · Linux</p></div>
+    <div class="stack-cell"><h3>EMBEDDED</h3><p>C/C++ · Python · RTOS · CAN · BLE · KiCad PCB design</p></div>
+  </div>
+</section>
 
-  <script>
-    document.querySelectorAll('.slider').forEach(function(slider) {
-      var slides = slider.querySelectorAll('.slide');
-      var dots = slider.querySelectorAll('.dot');
-      var prev = slider.querySelector('.slider-prev');
-      var next = slider.querySelector('.slider-next');
-      var controls = slider.querySelector('.slider-controls');
-      var current = 0;
+<!-- ===== Contact ===== -->
+<section id="contact" class="contact wrap">
+  <div class="contact-box">
+    <div class="contact-copy">
+      <div class="eyebrow">04 — CONTACT</div>
+      <h2>Have a robot that needs to think for itself?</h2>
+      <p>Open to freelance ROS / ROS 2 work.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:rafly.daffaldi@gmail.com">$ mail rafly.daffaldi@gmail.com</a>
+      <a href="https://www.linkedin.com/in/rdaffaldi" target="_blank" rel="noopener">$ open linkedin/rdaffaldi</a>
+      <a href="https://github.com/idabble31" target="_blank" rel="noopener">$ open github/idabble31</a>
+    </div>
+  </div>
+  <footer class="site-footer">© <span id="year">2026</span> Rafly Daffaldi · built in Jakarta</footer>
+</section>
 
-      if (slides.length <= 1) {
-        if (controls) controls.style.display = 'none';
-        return;
-      }
+</main>
 
-      function goTo(n) {
-        slides[current].classList.remove('active');
-        dots[current].classList.remove('active');
-        current = (n + slides.length) % slides.length;
-        slides[current].classList.add('active');
-        dots[current].classList.add('active');
-      }
-
-      prev.addEventListener('click', function() { goTo(current - 1); });
-      next.addEventListener('click', function() { goTo(current + 1); });
-      dots.forEach(function(dot, i) {
-        dot.addEventListener('click', function() { goTo(i); });
-      });
-    });
-  </script>
+<script src="script.js"></script>
 </body>
 </html>
